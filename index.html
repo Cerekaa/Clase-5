@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestor de Tareas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+  <div id="app" class="container">
+    <h1>📋 Gestor de Tareas</h1>
+    
+    <!-- Formulario -->
+    <div class="task-input">
+      <input type="text" v-model="newTask.title" placeholder="Título de la tarea" />
+      <input type="text" v-model="newTask.desc" placeholder="Descripción breve" />
+      <input type="date" v-model="newTask.date" />
+      <button @click="addTask">Agregar</button>
+    </div>
+    
+    <!-- Lista de tareas -->
+    <ul class="task-list">
+      <li v-for="(task, index) in tasks" :key="index" :class="{ completed: task.completed }">
+        <input type="checkbox" class="checkbox" v-model="task.completed" />
+        
+        <div class="task-content">
+          <span class="task-title">{{ task.title }}</span>
+          <p class="task-desc">{{ task.desc }}</p>
+          <small class="task-date" :class="{ expired: isExpired(task.date) }">
+            Entrega: {{ task.date || 'Sin fecha' }}
+          </small>
+        </div>
+        
+        <button class="delete" @click="deleteTask(index)">✖</button>
+      </li>
+    </ul>
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>

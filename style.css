@@ -1,0 +1,148 @@
+/* General */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 20px;
+  color: #2c3e50;
+}
+
+.container {
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 600px;
+}
+
+h1 {
+  text-align: center;
+  color: #8e44ad;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+/* Formulario */
+.task-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.task-input input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #e1bee7;
+  border-radius: 12px;
+  outline: none;
+  transition: border 0.3s;
+  background: #fdfdfd;
+}
+
+.task-input input:focus {
+  border-color: #9b59b6;
+}
+
+.task-input button {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #e84393, #6c5ce7);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.task-input button:hover {
+  background: linear-gradient(135deg, #6c5ce7, #e84393);
+  transform: scale(1.05);
+}
+
+/* Lista de tareas */
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-list li {
+  background: #fef9ff;
+  margin-bottom: 15px;
+  padding: 14px;
+  border-radius: 15px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-left: 6px solid #9b59b6;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.task-list li:hover {
+  transform: translateY(-3px);
+  background: #fceffb;
+}
+
+.checkbox {
+  margin-top: 10px;
+  accent-color: #9b59b6;
+}
+
+.task-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-left: 12px;
+}
+
+.task-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: #2c3e50;
+}
+
+.task-desc {
+  font-size: 13px;
+  color: #555;
+  margin: 3px 0;
+}
+
+.task-date {
+  font-size: 12px;
+  color: #666;
+  font-style: italic;
+}
+
+.task-date.expired {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+/* Estado completado */
+.completed .task-title,
+.completed .task-desc,
+.completed .task-date {
+  text-decoration: line-through;
+  color: #bbb;
+}
+
+/* Botón eliminar */
+.delete {
+  background: #e84393;
+  border: none;
+  color: white;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete:hover {
+  background: #d63072;
+}
